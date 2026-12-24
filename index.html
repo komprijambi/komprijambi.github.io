@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kompri Books</title>
+<meta name="claude:search" content="An online bookshop for the practical books and interactive courses of an Indonesian author and educator. Visitors browse covers by subject, search and sort the catalogue, and follow buy buttons to Leanpub, Gumroad, Google Play Books and Lulu. Bright sky-blue and white storefront with a shelf of book covers, like an independent author's store.">
+<meta name="description" content="Practical ebooks and interactive courses by Dr. Kompri on AI agents, physics, cryptography, engineering, business and education. Buy on Leanpub, Gumroad, Google Play Books and Lulu.">
+<link rel="canonical" href="https://komprijambi.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kompri Books: practical books you can actually run">
+<meta property="og:description" content="65 hands-on ebooks and 25 interactive courses on AI agents, physics, cryptography, engineering, business and education.">
+<meta property="og:url" content="https://komprijambi.github.io/">
+<meta property="og:image" content="https://komprijambi.github.io/earnyourfirst100kwithaiagents.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kompri","honorificPrefix":"Dr.","jobTitle":"Academic, author and educator","address":{"@type":"PostalAddress","addressLocality":"Jambi","addressCountry":"ID"},"url":"https://komprijambi.github.io/","sameAs":["https://leanpub.com/u/kompri","https://kompri.gumroad.com","https://play.google.com/store/books/author?id=Kompri"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:#4fb3e8;--ink:light-dark(#10223a,#e8f1fa);--bg:light-dark(#ffffff,#0b1726);--soft:light-dark(#eef7fd,#12233a);--line:light-dark(#d5e6f2,#23384f);--mut:light-dark(#4a5d73,#a9bccf);--or:#ff7a1a;--orx:light-dark(#c2560a,#ff9a4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:20px;height:60px}
+.logo{font:700 21px Outfit,sans-serif;text-decoration:none;margin-right:auto}
+.logo b{color:var(--sky)}
+nav a.l{text-decoration:none;font-weight:500;font-size:15px;color:var(--mut)}
+nav a.l:hover{color:var(--ink)}
+@media(max-width:620px){nav a.l.h{display:none}}
+</style>
+<nav><div class="w"><a class="logo" href="#top">Kompri <b>Books</b></a><a class="l" href="#books">Books</a><a class="l h" href="#courses">Courses</a><a class="l h" href="#stores">Stores</a><a class="l" href="#about">About</a></div></nav>
+
+<style>
+.hero{background:var(--sky);color:#10223a;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(36px,5.4vw,56px);font-weight:700}
+.hero p{font-size:18px;max-width:34em;margin:18px 0 26px}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;background:#10223a;color:#fff;margin:0 10px 10px 0}
+.cta.o{background:#fff;color:#10223a}
+.deal{display:inline-block;margin-top:14px;background:#fff;border-radius:12px;padding:10px 14px;font-size:15px}
+.deal b{color:#c2560a}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;transform:rotate(-4deg);margin:-10px 0}
+.shelf img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;box-shadow:0 14px 30px rgba(16,34,58,.35)}
+.shelf img:nth-child(4n+2){transform:translateY(26px)}.shelf img:nth-child(4n+4){transform:translateY(18px)}
+@media(max-width:820px){.hero .w{grid-template-columns:1fr}.shelf{grid-template-columns:repeat(4,minmax(0,1fr));transform:none}}
+.stats{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:26px;font-size:14px}
+.stats b{display:block;font:700 30px Outfit,sans-serif}
+</style>
+<header class="hero" id="top"><div class="w">
+<div>
+<h1>Practical books you can actually run.</h1>
+<p>Hands-on guides on AI agents, physics, cryptography, engineering, business and education, written by Dr. Kompri, with real code, worked examples and exercises.</p>
+<a class="cta" href="#books">Browse the books</a><a class="cta o" href="#courses">See the courses</a>
+<div class="deal">Year-end offer: <b>50% off</b> selected courses with code <b>COURSE50</b>, until 7 January 2027.</div>
+<div class="stats"><div><b id="nB"></b>ebooks</div><div><b>25</b>interactive courses</div><div><b>4</b>stores</div></div>
+</div>
+<div class="shelf" id="shelf"></div>
+</div></header>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:40px 0 18px}
+.tools h2{font-size:clamp(30px,4vw,42px);margin-right:auto}
+input,select{font:16px Inter,sans-serif;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);color:var(--ink)}
+input{width:min(100%,300px)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.chips{display:flex;gap:8px;padding-bottom:8px}
+.chips button{flex:none;font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:#10223a;color:#fff;border-color:#10223a}
+:root[data-theme=dark] .chips button[aria-pressed=true]{background:var(--sky);color:#10223a;border-color:var(--sky)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button[aria-pressed=true]{background:var(--sky);color:#10223a;border-color:var(--sky)}}
+.count{color:var(--mut);font-size:14px;margin:6px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:26px 20px;padding-bottom:60px}
+.card{display:flex;flex-direction:column}
+.cv{display:block;text-decoration:none;aspect-ratio:2/3;border-radius:8px;overflow:hidden;box-shadow:0 8px 22px rgba(16,34,58,.16);transition:transform .15s}
+.cv:hover{transform:translateY(-4px)}
+.cv img{width:100%;height:100%;object-fit:cover;display:block}
+.tc{height:100%;padding:18px 16px;display:flex;flex-direction:column;color:#fff}
+.tc span{font:600 19px/1.12 Outfit,sans-serif;overflow-wrap:anywhere}
+.tc small{margin-top:auto;font-size:12px;letter-spacing:.02em;opacity:.85}
+.tc i{display:block;width:36px;height:4px;background:#fff;margin:0 0 14px;opacity:.8}
+.card h3{font:600 16px/1.3 Inter,sans-serif;margin:12px 0 4px}
+.meta{font-size:13px;color:var(--mut)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--soft);margin:6px 6px 0 0}
+.tag.c{background:#ffe7d6;color:#8a3b05}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btns a{font-size:14px;font-weight:600;text-decoration:none;min-height:38px;display:inline-flex;align-items:center;padding:0 12px;border-radius:9px;border:1px solid var(--line)}
+.btns a.p{background:var(--sky);border-color:var(--sky);color:#10223a}
+.empty{padding:40px 0;color:var(--mut)}
+</style>
+<main class="w" id="books">
+<div class="tools"><h2>All books</h2><input id="q" type="search" placeholder="Search titles" aria-label="Search titles"><select id="sort" aria-label="Sort books"><option value="t">Sort: A to Z</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
+<div class="chips scroll" id="chips"></div>
+<p class="count" id="count"></p>
+<div class="grid" id="grid"></div>
+</main>
+
+<style>
+.band{background:var(--soft);padding:60px 0}
+.band h2{font-size:clamp(30px,4vw,42px)}
+.band p.lead{color:var(--mut);max-width:44em;margin:12px 0 28px}
+.crs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.crs a{display:flex;flex-direction:column;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.crs b{font:600 18px/1.2 Outfit,sans-serif}
+.crs .pr{margin-top:14px;font-size:15px}
+.crs s{color:var(--mut)}
+.crs em{font-style:normal;font-weight:700;color:var(--orx);font-size:20px;margin-left:6px}
+.more{display:inline-block;margin-top:22px;font-weight:600}
+</style>
+<section class="band" id="courses"><div class="w">
+<h2>Learn it as a course</h2>
+<p class="lead">Many books are also interactive courses on Leanpub. Each course follows its book chapter by chapter and adds exercises and quizzes. These five are 50% off with code COURSE50 until 7 January 2027.</p>
+<div class="crs" id="crs"></div>
+<a class="more" href="https://leanpub.com/u/kompri">See all 25 courses on Leanpub</a>
+</div></section>
+
+<style>
+#stores{padding:60px 0}
+#stores h2{font-size:clamp(30px,4vw,42px);margin-bottom:24px}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.st a{text-decoration:none;border-top:5px solid var(--sky);padding:18px 4px 6px}
+.st b{display:block;font:600 22px Outfit,sans-serif;margin-bottom:6px}
+.st span{color:var(--mut);font-size:15px}
+.st a:nth-child(2){border-color:var(--or)}
+</style>
+<section id="stores"><div class="w">
+<h2>Buy where you like to read</h2>
+<div class="st">
+<a href="https://leanpub.com/u/kompri"><b>Leanpub</b><span>Every ebook and course. PDF and EPUB, free updates, pay what you want above the minimum.</span></a>
+<a href="https://kompri.gumroad.com"><b>Gumroad</b><span>Selected titles as instant PDF downloads. Code LAUNCH30 takes 30% off until 7 January 2027.</span></a>
+<a href="https://play.google.com/store/books/author?id=Kompri"><b>Google Play Books</b><span>Read on your phone or tablet in the Play Books app, priced in your local currency.</span></a>
+<a href="https://www.lulu.com/search?contributor=Kompri"><b>Lulu</b><span>Printed paperbacks for readers who like a book on the desk.</span></a>
+</div></div></section>
+
+<style>
+.about{background:#10223a;color:#e8f1fa;padding:60px 0}
+.about .w{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center}
+.ph{width:120px;height:120px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font:700 44px Outfit,sans-serif;color:#10223a}
+.about h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+.about p{max-width:46em;margin:0;color:#c9d8e8}
+footer{background:#0b1726;color:#a9bccf;font-size:14px;padding:22px 0}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 24px}
+footer a{color:#e8f1fa}
+@media(max-width:560px){.about .w{grid-template-columns:1fr}}
+</style>
+<section class="about" id="about"><div class="w">
+<div class="ph" aria-hidden="true">K</div>
+<div><h2>About the author</h2>
+<p>Dr. Kompri is an Indonesian academic, author and educator based in Jambi, Indonesia, with more than seventeen years of academic experience. He holds a doctorate in education management and writes practical guides that teach by doing: every method is explained, then run in real code or worked through step by step.</p></div>
+</div></section>
+<footer><div class="w"><span>© 2026 Kompri</span><a href="https://leanpub.com/u/kompri">Leanpub</a><a href="https://kompri.gumroad.com">Gumroad</a><a href="https://play.google.com/store/books/author?id=Kompri">Google Play Books</a><a href="https://www.lulu.com/search?contributor=Kompri">Lulu</a></div></footer>
+
+<script>
+{
+const C={ai:'AI agents & data',sci:'Physics & science',eng:'Engineering & energy',sec:'Security & finance',biz:'Business & careers',edu:'Education & life'};
+const COL={ai:'#1f6fb2',sci:'#0f7a8a',eng:'#2d4a6b',sec:'#3d3a8f',biz:'#c2560a',edu:'#7a4a8c'};
+const LULU={mat:'https://www.lulu.com/shop/kompri/ai-agents-for-mathematicians/paperback/product-45gg59p.html',sci:'https://www.lulu.com/shop/kompri/ai-agents-for-scientists-and-engineers/paperback/product-rmqqm9e.html',res:'https://www.lulu.com/shop/kompri/ai-agents-for-researchers/paperback/product-m2rr25q.html',da:'https://www.lulu.com/shop/kompri/data-analytics-a-hands-on-guide/paperback/product-q644zg4.html'};
+// [leanpub slug, title, suggested price, category, cover file?, gumroad slug, course slug (1 = on Leanpub), lulu key]
+const B=[
+['aiagentsforeducatorsandacademicadministration','AI Agents for Educators and Academic Administration',15,'ai'],
+['aiagentsforofficeadministration','AI Agents for Office Administration',15,'ai',0,0,1],
+['aiagentsforresearchersapracticalguidetoevidenceanalysisandtheintegrityofresearch','AI Agents for Researchers',14.99,'ai',0,0,'aiagentsforresearchers','res'],
+['aiagentsformathematiciansapracticalguidetoproofcomputationanddiscovery','AI Agents for Mathematicians',27,'ai',0,0,'aiagentsformathematicians','mat'],
+['aiagentsforhealthcareclinicalresearchapracticalguide','AI Agents for Healthcare & Clinical Research',29,'ai',0,0,1],
+['aiagentsforstatisticians','AI Agents for Statisticians',17,'ai',1],
+['aiagentsforscientistsandengineersapracticalguide','AI Agents for Scientists and Engineers',14,'ai',0,0,'aiagentsforscientistsandengineers','sci'],
+['actuarialscienceaiagents','Actuarial Science in the Age of AI Agents',15,'sec',1],
+['earnyourfirst100kwithaiagents','Earn Your First $100K with AI Agents',17,'ai',1,'earn-your-first-100k-with-ai-agents'],
+['workingafterthemachine','Working After the Machine',15,'ai',1],
+['dataforsmarterai','Data for Smarter AI',19.96,'ai',0,0,1],
+['dataanalyticsahands-onguide','Data Analytics: A Hands-On Guide',15,'ai',0,0,'dataanalyticsahands-onguide','da'],
+['digitalskillsapracticalguide','Digital Skills: A Practical Guide',20,'ai'],
+['digitalbiology','Digital Biology: A Practical Guide',15,'sci'],
+['surrogatemodelsandreduced-ordermodelinginpythonapracticalguide','Surrogate Models and Reduced-Order Modeling in Python',15,'sci',0,0,1],
+['quantumcomputingwithpython','Quantum Computing with Python',17,'sci'],
+['simulation-basedinferenceapracticalguideforscientists','Simulation-Based Inference: A Practical Guide for Scientists',15,'sci'],
+['measurementuncertaintywithpythonapracticalguidetothegummontecarloandcurvefitting','Measurement Uncertainty with Python',15,'sci',0,0,1],
+['bayesianoptimizationforexperimentsapracticalguidetoself-drivinglaboratories','Bayesian Optimization for Experiments',15,'sci',0,0,1],
+['physics-informedmachinelearningapracticalguide','Physics-Informed Machine Learning: A Practical Guide',30,'sci',0,0,'physics-informedmachinelearningapracticalguide'],
+['discoveringequationsfromdata','Discovering Equations from Data',15,'sci',0,0,1],
+['neuraloperators','Neural Operators: A Practical Guide',17,'sci',1,'neural-operators'],
+['whenmachinesprove','When Machines Prove',15,'sci',1,'when-machines-prove'],
+['quantumliteracyfornonphysicists','Quantum Literacy for Non-Physicists',15,'sci',1,'quantum-literacy-for-non-physicists'],
+['learningphysicswithai','Learning Physics with AI Without Losing Your Brain',15,'sci',1,'learning-physics-with-ai-without-losing-your-brain'],
+['physicsreasoningworkbook','Physics Reasoning Workbook',15,'sci',1,'physics-reasoning-workbook'],
+['alevelphysicsquestionbank','A Level Physics Question Bank',15,'sci',1],
+['engineeringphysicsforthefeexam','Engineering Physics for the FE Exam',15,'sci',1,'engineering-physics-for-the-fe-exam'],
+['grephysicspracticebank','GRE Physics Practice Bank',15,'sci',1,'gre-physics-practice-bank'],
+['solarpvmicrogridfieldguidefortropicalregions','Solar PV & Microgrid Field Guide for Tropical Regions',15,'eng',0,0,1],
+['calibrationmetrologyfieldguideforisoiec17025laboratories','Calibration & Metrology Field Guide for ISO/IEC 17025 Laboratories',15,'eng',0,0,1],
+['aidatacenterpowerliquidcoolinghandbook','AI Data Center Power & Liquid Cooling Handbook',15,'eng',0,0,1],
+['hyperscaledatacentermanagement','Hyperscale Data Center Management',11,'eng'],
+['batteryenergystoragesystemsbessafieldguide','Battery Energy Storage Systems (BESS): A Field Guide',15,'eng',0,0,1],
+['qualitycontrolapractitionersfieldguide','Quality Control: A Practitioner\'s Field Guide',15,'eng',0,0,1],
+['theglobalqualityexcellenceparadigm','The Global Quality Excellence Paradigm',10,'eng'],
+['oticscybersecurityhandbookforenergyindustrialplants','OT/ICS Cybersecurity Handbook for Energy & Industrial Plants',15,'sec',0,0,1],
+['cryptographywithpython','Cryptography with Python',17,'sec',1,'cryptography-with-python'],
+['postquantumcryptographywithpython','Post-Quantum Cryptography with Python',17,'sec',1,'post-quantum-cryptography-with-python'],
+['hardeningthebank','Hardening the Bank',15,'sec',1],
+['performancemanagementanalyst','Performance Management Analyst',15,'biz',0,0,1],
+['thetestanalystfieldworkbook','The Test Analyst Field Workbook',12,'biz'],
+['copywriterworkbook','Copywriter Workbook',7.99,'biz'],
+['thebookkeeperfieldworkbook','The Bookkeeper Field Workbook',8,'biz'],
+['theclientsuccessmanagerfieldworkbook','The Client Success Manager Field Workbook',8,'biz'],
+['ithelpdesktechnicianworkbook','IT Help Desk Technician Workbook',8,'biz'],
+['careerstackbuildingaportablecareerthroughskillsproofnetworksandai','Career Stack',29,'biz',0,0,1],
+['theexpertiseengine','The Expertise Engine',29,'biz',0,0,1],
+['personal-branding-architecture-of-reputation-kompri','Personal Branding',10,'biz',0,0,1],
+['personalsellingtheoryandbestpracticeinbuildingcustomerrelationships','Personal Selling: Theory and Best Practice',29,'biz',0,0,1],
+['ethicsinselling','Ethics in Selling',29,'biz'],
+['thesalestechstackapracticalguide','The SalesTech Stack: A Practical Guide',12,'biz',0,0,1],
+['thesociopreneursplaybook','The Sociopreneur\'s Playbook',20,'biz',0,0,1],
+['technopreneurshipinnovatebuildscale','Technopreneurship: Innovate. Build. Scale.',10,'biz'],
+['ownermindset','Owner Mindset',13,'biz'],
+['hybridteam','Hybrid Team',20,'biz'],
+['leadingwithheart','Leading with Heart',14.99,'biz'],
+['managementoforganizationaltransition','Management of Organizational Transition',10,'biz'],
+['humanresourcemanagementinislamiceducationalinstitutions','Human Resource Management in Islamic Educational Institutions',15,'edu'],
+['advocacyforeducatorsinislamicinstitutions','Advocacy for Educators in Islamic Institutions',15,'edu'],
+['managingtheibmypcurriculum','Managing the IB MYP Curriculum',9.98,'edu'],
+['theibmypcoordinatorshandbookleadershipimplementationandsurvivalinthefirst100days','The IB MYP Coordinator\'s Handbook',10,'edu'],
+['innerbeautywhycharacteristhetruestbeauty','Inner Beauty: Why Character Is the Truest Beauty',20,'edu'],
+['soulcare','Soul Care',20,'edu'],
+['healingtheunseen','Healing the Unseen',11.99,'edu']
+].map(([s,t,p,c,cov,g,co,lu])=>({s,t,p,c,cov,g,co,lu}));
+
+const $=i=>document.getElementById(i);
+const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const money=p=>'$'+(Number.isInteger(p)?p:p.toFixed(2));
+$('nB').textContent=B.length;
+
+$('shelf').innerHTML=['earnyourfirst100kwithaiagents','cryptographywithpython','neuraloperators','hardeningthebank','aiagentsforstatisticians','whenmachinesprove','workingafterthemachine','postquantumcryptographywithpython'].map(s=>`<img src="${s}.jpg" alt="">`).join('');
+
+let cat='all';
+const cats=[['all','All']].concat(Object.entries(C));
+$('chips').innerHTML=cats.map(([k,v])=>`<button data-c="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$('chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+
+function cover(b){
+  if(b.cov)return `<img src="${b.s}.jpg" alt="Cover of ${esc(b.t)}" loading="lazy">`;
+  return `<div class="tc" style="background:${COL[b.c]}"><i></i><span>${esc(b.t)}</span><small>KOMPRI</small></div>`;
+}
+function card(b){
+  const lp='https://leanpub.com/'+b.s;
+  const course=b.co?`<span class="tag c">Course available</span>`:'';
+  const btn=[`<a class="p" href="${lp}">Buy on Leanpub</a>`];
+  if(b.g)btn.push(`<a href="https://kompri.gumroad.com/l/${b.g}/LAUNCH30">Gumroad</a>`);
+  if(b.lu)btn.push(`<a href="${LULU[b.lu]}">Paperback</a>`);
+  if(typeof b.co==='string')btn.push(`<a href="https://leanpub.com/c/leanpub/${b.co}/c/COURSE50">Course −50%</a>`);
+  return `<article class="card"><a class="cv" href="${lp}" aria-label="${esc(b.t)} on Leanpub">${cover(b)}</a><h3>${esc(b.t)}</h3><div class="meta">${C[b.c]} · suggested ${money(b.p)}</div><div>${course}</div><div class="btns">${btn.join('')}</div></article>`;
+}
+function draw(){
+  const q=$('q').value.trim().toLowerCase(),so=$('sort').value;
+  let L=B.filter(b=>(cat==='all'||b.c===cat)&&(!q||b.t.toLowerCase().includes(q)));
+  L.sort(so==='lo'?(a,b)=>a.p-b.p:so==='hi'?(a,b)=>b.p-a.p:(a,b)=>a.t.localeCompare(b.t));
+  $('grid').innerHTML=L.length?L.map(card).join(''):'<p class="empty">No book matches that search.</p>';
+  $('count').textContent=L.length+(L.length===1?' book':' books');
+}
+$('q').addEventListener('input',draw);$('sort').addEventListener('change',draw);
+draw();
+
+const CR=[['aiagentsformathematicians','AI Agents for Mathematicians'],['aiagentsforscientistsandengineers','AI Agents for Scientists and Engineers'],['aiagentsforresearchers','AI Agents for Researchers'],['physics-informedmachinelearningapracticalguide','Physics-Informed Machine Learning'],['dataanalyticsahands-onguide','Data Analytics: A Hands-On Guide']];
+$('crs').innerHTML=CR.map(([s,t])=>`<a href="https://leanpub.com/c/leanpub/${s}/c/COURSE50"><b>${t}</b><span class="pr"><s>$39</s><em>$19.50</em> with COURSE50</span></a>`).join('');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://komprijambi.github.io/sitemap.xml
