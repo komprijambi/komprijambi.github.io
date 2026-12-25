@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T5Z4X6S6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formal Proof with Lean 4: A Quick Start for the AI Era | Avicenna Library</title>
+<meta name="description" content="What Lean 4 proofs look like, how Lean rejects a false claim, the three things you still have to trust, and a tiny propose-check loop that shows why formal proof is the natural partner of AI.">
+<link rel="canonical" href="https://avicennalibrary.com/blog/formal-proof-lean-4-quick-start.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Formal Proof with Lean 4: A Quick Start for the AI Era">
+<meta property="og:description" content="Your first machine-checked proof, how Lean catches a false claim, and the propose-check loop behind AI theorem provers.">
+<meta property="og:url" content="https://avicennalibrary.com/blog/formal-proof-lean-4-quick-start.html">
+<meta property="og:image" content="https://avicennalibrary.com/formalproofwithlean4andaiagents.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Formal Proof with Lean 4: A Quick Start for the AI Era","datePublished":"2026-12-26","author":{"@type":"Organization","name":"Avicenna Library"},"publisher":{"@type":"Organization","name":"Avicenna Library","url":"https://avicennalibrary.com/"},"image":"https://avicennalibrary.com/formalproofwithlean4andaiagents.jpg"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:#4fb3e8;--ink:light-dark(#10223a,#e8f1fa);--bg:light-dark(#ffffff,#0b1726);--soft:light-dark(#eef7fd,#12233a);--line:light-dark(#d5e6f2,#23384f);--mut:light-dark(#4a5d73,#a9bccf);--or:#ff7a1a;--orx:light-dark(#c2560a,#ff9a4d);--code:light-dark(#f4f8fb,#0f1e30)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.15;margin:0}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:20px;height:60px;max-width:1240px;margin:0 auto;padding:0 20px}
+.logo{font:700 21px Outfit,sans-serif;text-decoration:none;margin-right:auto}
+.logo b{color:var(--sky)}
+nav a.l{text-decoration:none;font-weight:500;font-size:15px;color:var(--mut)}
+nav a.l:hover{color:var(--ink)}
+article{max-width:740px;margin:0 auto;padding:48px 20px 24px}
+.kick{font-size:14px;font-weight:600;color:var(--orx);text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:clamp(34px,5vw,48px);font-weight:700;margin:10px 0 14px}
+.meta{color:var(--mut);font-size:15px;margin-bottom:28px}
+.lede{font-size:20px;line-height:1.6}
+article h2{font-size:28px;margin:44px 0 12px}
+article p,article li{margin:0 0 16px}
+article ol,article ul{padding-left:24px;margin:0 0 16px}
+code{font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);border-radius:5px;padding:1px 5px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto;margin:0 0 18px}
+pre code{background:none;padding:0;font-size:14px}
+.out{border-left:4px solid var(--sky)}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:24px 0}
+.note b{font-family:Outfit,sans-serif;font-size:18px;display:block;margin-bottom:4px}
+.book{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center;background:#10223a;color:#e8f1fa;border-radius:20px;padding:24px;margin:40px 0 8px}
+.book img{width:150px;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.book h3{font-size:24px;margin-bottom:8px}
+.book p{color:#c9d8e8;margin:0 0 14px;font-size:16px}
+.cta{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--sky);color:#10223a}
+footer{background:#0b1726;color:#a9bccf;font-size:14px;padding:22px 0;margin-top:48px}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;max-width:1240px;margin:0 auto;padding:0 20px}
+footer a{color:#e8f1fa}
+@media(max-width:560px){.book{grid-template-columns:1fr}.book img{width:120px}nav a.l.h{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="logo" href="/"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" style="vertical-align:-6px;margin-right:7px"><path d="M16 2l3.2 9.6L29 12l-7.8 6 2.8 9.6L16 22l-8 5.6 2.8-9.6L3 12l9.8-.4z" fill="#4fb3e8"/><circle cx="16" cy="15" r="3" fill="#ff7a1a"/></svg>Avicenna <b>Library</b></a><a class="l" href="/#books">Books</a><a class="l" href="/blog/">Blog</a><a class="l h" href="/publish.html">Publish with us</a></div></nav>
+
+<article>
+<div class="kick">Formal proof · AI agents</div>
+<h1>Formal Proof with Lean 4: A Quick Start for the AI Era</h1>
+<div class="meta">Avicenna Library · 26 December 2026 · 7 min read</div>
+
+<p class="lede">Language models can now write mathematics that looks convincing. The hard part is knowing which of it is true. Lean 4, a proof assistant and programming language, answers that question mechanically: it checks every step of a proof and rejects anything that does not follow. This guide shows what that looks like in practice, and why it makes formal proof the natural partner of AI.</p>
+
+<h2>A first Lean file</h2>
+<p>The file below defines a function, runs it, and then proves a theorem about it: the sum of the first <i>n</i> odd numbers is <i>n</i>².</p>
+<pre><code>/-- The sum of the first `n` odd numbers is `n²`. -/
+def sumOdd : Nat → Nat
+  | 0 => 0
+  | n + 1 => sumOdd n + (2 * n + 1)
+
+-- Lean evaluates the definition, like any programming language ...
+#eval (List.range 8).map sumOdd
+
+-- ... and checks a proof that the formula holds for every n.
+theorem sumOdd_eq (n : Nat) : sumOdd n = n * n := by
+  induction n with
+  | zero => rfl
+  | succ k ih =>
+    simp only [sumOdd, ih]
+    grind</code></pre>
+<pre class="out"><code>[0, 1, 4, 9, 16, 25, 36, 49]</code></pre>
+<p>Lean printed the first eight values and then said nothing else. In Lean, silence is success: the theorem was accepted. The proof is by induction. The base case holds by computation (<code>rfl</code>), and in the step, <code>simp only</code> unfolds the definition and uses the induction hypothesis, leaving a small piece of arithmetic that the automatic tactic <code>grind</code> finishes.</p>
+
+<h2>What happens when the claim is false</h2>
+<p>The real value shows up when something is wrong. Change the statement to <code>sumOdd n = n * n + 1</code> and keep the same proof. Lean stops at the first step that fails and says exactly why:</p>
+<pre class="out"><code>error: Tactic `rfl` failed: The left-hand side
+  sumOdd 0
+is not definitionally equal to the right-hand side
+  0 * 0 + 1
+
+case zero
+⊢ sumOdd 0 = 0 * 0 + 1</code></pre>
+<p>The line starting with <code>⊢</code> is the goal Lean was trying to prove. Learning to read messages like this is most of learning Lean, and, as we will see, it is also what lets an AI agent repair its own mistakes.</p>
+
+<h2>Three things you still have to trust</h2>
+<p>A proof assistant does not make mathematics infallible. It moves the trust to three places:</p>
+<ul>
+<li><strong>The kernel</strong>, a small program that re-checks every proof. A bug in a tactic can make a proof fail, but it cannot make a false theorem pass.</li>
+<li><strong>The axioms</strong>. Lean has three standard ones, and the command <code>#print axioms</code> shows which a theorem uses.</li>
+<li><strong>The statement</strong>. Lean checks that the proof proves the statement, not that the statement says what you meant. A subtly wrong definition gives a correct proof of the wrong thing.</li>
+</ul>
+<p>There is also one escape hatch to watch for. The keyword <code>sorry</code> fills any gap in a proof, and Lean accepts the file with only a warning. <code>#print axioms</code> exposes it:</p>
+<pre><code>theorem big_claim (n : Nat) : n * n ≥ n := by
+  sorry
+
+#print axioms big_claim</code></pre>
+<pre class="out"><code>warning: declaration uses `sorry`
+'big_claim' depends on axioms: [sorryAx]</code></pre>
+<div class="note"><b>Rule of thumb</b>Before you trust a formal proof from any source you do not fully control, including an AI system, check it for <code>sorry</code> and for unexpected axioms. It takes one command.</div>
+
+<h2>Why this matters for AI</h2>
+<p>A natural-language proof written by a model has to be checked by a person, with all the effort and error that involves. A Lean proof written by a model is checked by the kernel in seconds. Proposing proofs is hard, but checking them is cheap and reliable, and that asymmetry is the whole point. In 2024, Google DeepMind's AlphaProof, which searches for proofs in Lean, reached silver-medal level at the International Mathematical Olympiad together with AlphaGeometry 2.</p>
+
+<h2>The propose–check loop in miniature</h2>
+<p>Lean can be called from any program. In the book, a short Python function writes a candidate proof to a file, runs Lean and reports whether it was accepted. A deliberately naive "agent" then tries a fixed list of tactics on five small goals and stops at the first one Lean accepts:</p>
+<pre><code>goals = [
+    "theorem g1 (a b : Nat) : a + b = b + a",
+    "theorem g2 : 2 ^ 20 = 1048576",
+    "theorem g3 (xs : List Nat) : (xs ++ []).length = xs.length",
+    "theorem g4 (a b c : Nat) (h₁ : a &lt; b) (h₂ : b &lt; c) : a + 2 ≤ c",
+    "theorem g5 (p q : Prop) (hp : p) (hq : q) : q ∧ p",
+]
+candidates = ["rfl", "decide", "simp", "omega", "exact ⟨hq, hp⟩"]
+for g in goals:
+    for i, c in enumerate(candidates, 1):
+        ok, _ = lean_accepts(g, c)      # write file, run Lean, check result
+        if ok:
+            break
+    status = f"proved by `{c}`" if ok else "not proved"
+    print(f"{g.split()[1]}: {status:24s} after {i} attempt(s)")</code></pre>
+<pre class="out"><code>g1: proved by `omega`         after 4 attempt(s)
+g2: proved by `rfl`           after 1 attempt(s)
+g3: proved by `simp`          after 3 attempt(s)
+g4: proved by `omega`         after 4 attempt(s)
+g5: proved by `exact ⟨hq, hp⟩` after 5 attempt(s)</code></pre>
+<p>This agent has no intelligence at all. It guesses blindly. What makes the result trustworthy is not the agent but the judge: every accepted proof was checked by Lean, so it is correct however it was found. Replace the fixed list with suggestions from a language model, feed Lean's error messages back when a check fails, and you have the propose–check–repair loop that real AI proving systems are built on.</p>
+<p class="small" style="color:var(--mut);font-size:15px">The Lean code and outputs in this article come from the book, where they were produced with Lean 4; the Python loop is shortened here.</p>
+
+<h2>Getting started</h2>
+<p>No previous experience with proof assistants is needed. Some familiarity with mathematical proof (induction, quantifiers, contradiction) and basic programming helps. Install Lean with its version manager, open a file in VS Code with the Lean extension, and type the <code>sumOdd</code> example above: when the theorem produces no error, you have written your first machine-checked proof.</p>
+
+<div class="book">
+<img src="/formalproofwithlean4andaiagents.jpg" alt="Cover of Formal Proof with Lean 4 and AI Agents">
+<div><h3>Formal Proof with Lean 4 and AI Agents</h3>
+<p>From your first Lean file to Mathlib, induction and program correctness, and then to AI: the propose–check–repair loop, proof search, autoformalisation, benchmarks and a complete end-to-end proving assistant, with solutions to every exercise.</p>
+<a class="cta" href="https://leanpub.com/formalproofwithlean4andaiagents">Get the book on Leanpub</a></div>
+</div>
+</article>
+
+
+<footer><div class="w"><span>© 2026 Avicenna Library</span><a href="/">Books</a><a href="/blog/">Blog</a><a href="/publish.html">Publish with us</a><a href="https://leanpub.com/u/kompri">Leanpub</a></div></footer>
+</body>
+</html>
