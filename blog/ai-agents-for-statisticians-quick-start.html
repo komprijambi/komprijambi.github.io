@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T5Z4X6S6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Agents for Statisticians: A Quick Start | Avicenna Library</title>
+<meta name="description" content="How to use an AI agent for statistical analysis without letting it invent numbers: four rules, a 35-line Python agent that runs a Welch t test, and a checklist before you trust the output.">
+<link rel="canonical" href="https://avicennalibrary.com/blog/ai-agents-for-statisticians-quick-start.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Agents for Statisticians: A Quick Start">
+<meta property="og:description" content="Four rules and a 35-line Python agent that lets automation do the routine work while every number comes from code you can check.">
+<meta property="og:url" content="https://avicennalibrary.com/blog/ai-agents-for-statisticians-quick-start.html">
+<meta property="og:image" content="https://avicennalibrary.com/aiagentsforstatisticians.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI Agents for Statisticians: A Quick Start","datePublished":"2026-12-26","author":{"@type":"Organization","name":"Avicenna Library"},"publisher":{"@type":"Organization","name":"Avicenna Library","url":"https://avicennalibrary.com/"},"image":"https://avicennalibrary.com/aiagentsforstatisticians.jpg"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:#4fb3e8;--ink:light-dark(#10223a,#e8f1fa);--bg:light-dark(#ffffff,#0b1726);--soft:light-dark(#eef7fd,#12233a);--line:light-dark(#d5e6f2,#23384f);--mut:light-dark(#4a5d73,#a9bccf);--or:#ff7a1a;--orx:light-dark(#c2560a,#ff9a4d);--code:light-dark(#f4f8fb,#0f1e30)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.15;margin:0}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:20px;height:60px;max-width:1240px;margin:0 auto;padding:0 20px}
+.logo{font:700 21px Outfit,sans-serif;text-decoration:none;margin-right:auto}
+.logo b{color:var(--sky)}
+nav a.l{text-decoration:none;font-weight:500;font-size:15px;color:var(--mut)}
+nav a.l:hover{color:var(--ink)}
+article{max-width:740px;margin:0 auto;padding:48px 20px 24px}
+.kick{font-size:14px;font-weight:600;color:var(--orx);text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:clamp(34px,5vw,48px);font-weight:700;margin:10px 0 14px}
+.meta{color:var(--mut);font-size:15px;margin-bottom:28px}
+.lede{font-size:20px;line-height:1.6}
+article h2{font-size:28px;margin:44px 0 12px}
+article p,article li{margin:0 0 16px}
+article ol,article ul{padding-left:24px;margin:0 0 16px}
+code{font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);border-radius:5px;padding:1px 5px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto;margin:0 0 18px}
+pre code{background:none;padding:0;font-size:14px}
+.out{border-left:4px solid var(--sky)}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:24px 0}
+.note b{font-family:Outfit,sans-serif;font-size:18px;display:block;margin-bottom:4px}
+.book{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center;background:#10223a;color:#e8f1fa;border-radius:20px;padding:24px;margin:40px 0 8px}
+.book img{width:150px;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.book h3{font-size:24px;margin-bottom:8px}
+.book p{color:#c9d8e8;margin:0 0 14px;font-size:16px}
+.cta{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--sky);color:#10223a}
+footer{background:#0b1726;color:#a9bccf;font-size:14px;padding:22px 0;margin-top:48px}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;max-width:1240px;margin:0 auto;padding:0 20px}
+footer a{color:#e8f1fa}
+@media(max-width:560px){.book{grid-template-columns:1fr}.book img{width:120px}nav a.l.h{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="logo" href="/"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" style="vertical-align:-6px;margin-right:7px"><path d="M16 2l3.2 9.6L29 12l-7.8 6 2.8 9.6L16 22l-8 5.6 2.8-9.6L3 12l9.8-.4z" fill="#4fb3e8"/><circle cx="16" cy="15" r="3" fill="#ff7a1a"/></svg>Avicenna <b>Library</b></a><a class="l" href="/#books">Books</a><a class="l" href="/blog/">Blog</a><a class="l h" href="/publish.html">Publish with us</a></div></nav>
+
+<article>
+<div class="kick">Statistics · AI agents</div>
+<h1>AI Agents for Statisticians: A Quick Start</h1>
+<div class="meta">Avicenna Library · 26 December 2026 · 8 min read</div>
+
+<p class="lede">Ask a chatbot to "analyse this data" and you will usually get a confident paragraph full of numbers. The trouble is that some of those numbers may never have been computed. This quick start shows a safer way to bring AI into statistical work: let the agent decide what to run, and let Python do every calculation.</p>
+
+<h2>What an AI agent is</h2>
+<p>An agent is a program that receives a goal, chooses a sequence of actions to reach it, carries out each action by calling a tool, and keeps a record of what it did. For a statistician, the tools are ordinary analysis functions: check the data, summarise a variable, test an assumption, fit a model, draft a paragraph for the report.</p>
+<p>The planning part, the bit that decides which tool to call next, can be a simple set of rules or a large language model. The calculating part should never be the language model. That single division of labour is what makes an agent useful for statistics instead of risky.</p>
+
+<h2>Four rules that keep an agent honest</h2>
+<ol>
+<li><strong>Numbers come only from tools.</strong> The agent never types, remembers or estimates a number. Every value in its output is returned by a function you can read.</li>
+<li><strong>The planner is replaceable.</strong> Whether a rule or a language model chooses the steps, both call the same tested tools, so you can compare their choices.</li>
+<li><strong>Changes need approval.</strong> Any tool that alters the data, such as deleting cases or recoding values, waits for a human to confirm it.</li>
+<li><strong>Everything is logged.</strong> Each call is recorded with its arguments and a fingerprint of the data, so every result can be traced back and repeated.</li>
+</ol>
+<p>These are the same habits a careful analyst follows by hand. The difference is that an agent only follows them if they are written into its code.</p>
+
+<h2>A 35-line agent that compares two classes</h2>
+<p>Suppose a teacher wants to know whether two classes differ in their mathematics scores. Here is a complete, runnable agent built with pandas and SciPy. First, the data and a fingerprint function:</p>
+<pre><code>import hashlib, json
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+df = pd.DataFrame({
+    "cls":   ["A"]*8 + ["B"]*8,
+    "score": [62, 75, 58, 81, 69, 73, 66, 70,
+              71, 84, 77, 68, 90, 79, 74, 82],
+})
+
+def fingerprint(data):
+    h = pd.util.hash_pandas_object(data).values
+    return hashlib.sha256(h).hexdigest()[:10]</code></pre>
+
+<p>Next, two tools. The second one computes Welch's t statistic twice, once from the formula and once from SciPy, and refuses to continue if the two disagree:</p>
+<pre><code>def describe(data, by, col):
+    return data.groupby(by)[col].agg(["count", "mean", "std"]).round(2)
+
+def welch_t(data, by, col):
+    a, b = [g[col].to_numpy() for _, g in data.groupby(by)]
+    se = np.sqrt(a.var(ddof=1)/len(a) + b.var(ddof=1)/len(b))
+    t_formula = (a.mean() - b.mean()) / se          # from the formula
+    res = stats.ttest_ind(a, b, equal_var=False)     # from the library
+    assert np.isclose(t_formula, res.statistic)      # the check
+    return {"t": round(float(res.statistic), 3),
+            "p": round(float(res.pvalue), 4)}</code></pre>
+
+<p>Finally, the agent itself: a table of tools, one planning rule, and a log.</p>
+<pre><code>TOOLS = {"describe": describe, "welch_t": welch_t}
+RULES = {"compare": [("describe", {"by": "cls", "col": "score"}),
+                     ("welch_t",  {"by": "cls", "col": "score"})]}
+log = []
+
+def run(goal, data):
+    steps = next(s for k, s in RULES.items() if k in goal.lower())
+    out = []
+    for name, kwargs in steps:
+        out.append(TOOLS[name](data, **kwargs))
+        log.append({"tool": name, "args": kwargs,
+                    "data": fingerprint(data)})
+    return out
+
+summary, test = run("Compare the scores of class A and class B", df)</code></pre>
+
+<p>Running it prints:</p>
+<pre class="out"><code>     count   mean   std
+cls
+A        8  69.25  7.32
+B        8  78.12  7.20
+
+{'t': -2.444, 'p': 0.0284}
+
+1 describe 849f4a4bc0 {"by": "cls", "col": "score"}
+2 welch_t  849f4a4bc0 {"by": "cls", "col": "score"}</code></pre>
+
+<p>Class B scored about 8.9 points higher on average, and Welch's t test gives t(14.0) = −2.44, p = .028. Notice what did <em>not</em> happen: the agent produced no number of its own. Every value came from pandas or SciPy, the formula and the library were checked against each other, and the log shows exactly which data produced the result. Change a single score and the fingerprint changes too.</p>
+
+<div class="note"><b>Why Welch's test?</b>Welch's version does not assume the two classes have equal variances. It is a safe default for comparing two independent groups, and SciPy uses it when you pass <code>equal_var=False</code>.</div>
+
+<h2>Where a language model fits</h2>
+<p>The rule above only understands goals containing the word "compare". In real work, people phrase goals in many ways, and this is where a language model earns its place. Give it the goal, the column names and a short description of each tool, and ask it to answer with a list of tool calls in JSON:</p>
+<pre><code>You are the planner of a statistical agent.
+Choose tools; never compute numbers yourself.
+Goal: Do the two classes differ in maths?
+Columns: cls, score
+Tools:
+- describe: count, mean and sd of a column by group
+- welch_t: Welch's t test between two groups
+Answer with a JSON list: [{"tool": name, "args": {...}}]</code></pre>
+<p>Your code then checks the answer before running it. An unknown tool or a missing argument is rejected rather than guessed. The model chooses; Python calculates.</p>
+
+<h2>Before you trust an agent's output</h2>
+<ul>
+<li>Can every number in the report be traced to a tool call in the log?</li>
+<li>Were the assumptions of each test checked before the test was run?</li>
+<li>Did any step change the data, and did a person approve it?</li>
+<li>Was the test chosen before looking at the results, not after comparing p-values?</li>
+<li>Does the written conclusion say no more than the numbers support?</li>
+</ul>
+<p>If the answer to any of these is no, treat the output as a draft, not a result.</p>
+
+<h2>Where to go next</h2>
+<p>This example covers one test. The same pattern scales to a whole analysis: cleaning a raw survey file, choosing descriptive statistics that suit each variable's scale, checking regression assumptions, running reliability and factor analysis, and drafting the methods and results sections of a report, with a human approving every change along the way.</p>
+
+<div class="book">
+<img src="/aiagentsforstatisticians.jpg" alt="Cover of AI Agents for Statisticians">
+<div><h3>AI Agents for Statisticians</h3>
+<p>The full guide takes 32 chapters, from descriptive statistics to SEM, multilevel models and Bayesian analysis. Every method is worked by hand, in Python from scratch, with a library, checked, run by an agent and written up for a report, with SPSS equivalents for every analysis.</p>
+<a class="cta" href="https://leanpub.com/aiagentsforstatisticians">Get the book on Leanpub</a></div>
+</div>
+</article>
+
+<footer><div class="w"><span>© 2026 Avicenna Library</span><a href="/">Books</a><a href="/blog/">Blog</a><a href="/publish.html">Publish with us</a><a href="https://leanpub.com/u/kompri">Leanpub</a></div></footer>
+</body>
+</html>
