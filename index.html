@@ -98,6 +98,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .tc span{font:600 19px/1.12 Outfit,sans-serif;overflow-wrap:anywhere}
 .tc small{margin-top:auto;font-size:12px;letter-spacing:.02em;opacity:.85}
 .tc i{display:block;width:36px;height:4px;background:#fff;margin:0 0 14px;opacity:.8}
+.card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline}
 .card h3{font:600 16px/1.3 Inter,sans-serif;margin:12px 0 4px}
 .meta{font-size:13px;color:var(--mut)}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--soft);margin:6px 6px 0 0}
@@ -131,6 +132,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 <p class="lead">Many books are also interactive courses on Leanpub. Each course follows its book chapter by chapter and adds exercises and quizzes. These five are 50% off with code COURSE50 until 7 January 2027.</p>
 <div class="crs" id="crs"></div>
 <a class="more" href="https://leanpub.com/u/kompri">See all 25 courses on Leanpub</a>
+<p class="lead" style="margin:18px 0 0">Read about the books: <a href="/books/ai-agents-for-mathematicians.html">AI Agents for Mathematicians</a>, <a href="/books/ai-agents-for-scientists-and-engineers.html">AI Agents for Scientists and Engineers</a>, <a href="/books/ai-agents-for-researchers.html">AI Agents for Researchers</a>, <a href="/books/physics-informed-machine-learning.html">Physics-Informed Machine Learning</a>, <a href="/books/data-analytics-hands-on-guide.html">Data Analytics</a>.</p>
 </div></section>
 
 <style>
@@ -245,6 +247,8 @@ const B=[
 ['healingtheunseen','Healing the Unseen',11.99,'edu']
 ].map(([s,t,p,c,cov,g,co,lu])=>({s,t,p,c,cov,g,co,lu}));
 
+// books that have their own page on this site
+const PG={"aiagentsformathematiciansapracticalguidetoproofcomputationanddiscovery": "ai-agents-for-mathematicians", "aiagentsforscientistsandengineersapracticalguide": "ai-agents-for-scientists-and-engineers", "aiagentsforresearchersapracticalguidetoevidenceanalysisandtheintegrityofresearch": "ai-agents-for-researchers", "physics-informedmachinelearningapracticalguide": "physics-informed-machine-learning", "dataanalyticsahands-onguide": "data-analytics-hands-on-guide"};
 const $=i=>document.getElementById(i);
 const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const money=p=>'$'+(Number.isInteger(p)?p:p.toFixed(2));
@@ -263,13 +267,13 @@ function cover(b){
   return `<div class="tc" style="background:${COL[b.c]}"><i></i><span>${esc(b.t)}</span><small>AVICENNA LIBRARY</small></div><img class="lpc" src="https://d2sofvawe08yqg.cloudfront.net/${b.s}/s_hero2x" alt="Cover of ${esc(b.t)}" loading="lazy" onerror="this.remove()">`;
 }
 function card(b){
-  const lp='https://leanpub.com/'+b.s;
+  const lp='https://leanpub.com/'+b.s,pg=PG[b.s]?`/books/${PG[b.s]}.html`:'';
   const course=b.co?`<span class="tag c">Course available</span>`:'';
   const btn=[`<a class="p" href="${lp}">Buy on Leanpub</a>`];
   if(b.g)btn.push(`<a href="https://kompri.gumroad.com/l/${b.g}/LAUNCH30">Gumroad</a>`);
   if(b.lu)btn.push(`<a href="${LULU[b.lu]}">Paperback</a>`);
   if(typeof b.co==='string')btn.push(`<a href="https://leanpub.com/c/leanpub/${b.co}/c/COURSE50">Course −50%</a>`);
-  return `<article class="card"><a class="cv" href="${lp}" aria-label="${esc(b.t)} on Leanpub">${cover(b)}</a><h3>${esc(b.t)}</h3><div class="meta">${C[b.c]} · suggested ${money(b.p)}</div><div>${course}</div><div class="btns">${btn.join('')}</div></article>`;
+  return `<article class="card"><a class="cv" href="${pg||lp}" aria-label="${esc(b.t)}${pg?'':' on Leanpub'}">${cover(b)}</a><h3>${pg?`<a href="${pg}">${esc(b.t)}</a>`:esc(b.t)}</h3><div class="meta">${C[b.c]} · suggested ${money(b.p)}</div><div>${course}</div><div class="btns">${btn.join('')}</div></article>`;
 }
 function draw(){
   const q=$('q').value.trim().toLowerCase(),so=$('sort').value;
