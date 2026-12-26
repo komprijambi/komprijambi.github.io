@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://avicennalibrary.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Avicenna Library: practical books you can actually run">
-<meta property="og:description" content="65 hands-on ebooks and 25 interactive courses on AI agents, physics, cryptography, engineering, business and education.">
+<meta property="og:description" content="67 hands-on ebooks and 25 interactive courses on AI agents, physics, cryptography, engineering, business and education.">
 <meta property="og:url" content="https://avicennalibrary.com/">
 <meta property="og:image" content="https://avicennalibrary.com/earnyourfirst100kwithaiagents.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -93,6 +93,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .cv{display:block;text-decoration:none;aspect-ratio:2/3;border-radius:8px;overflow:hidden;box-shadow:0 8px 22px rgba(16,34,58,.16);transition:transform .15s}
 .cv:hover{transform:translateY(-4px)}
 .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.cv{position:relative}.cv .lpc{position:absolute;inset:0;object-fit:contain;background:#10223a}
 .tc{height:100%;padding:18px 16px;display:flex;flex-direction:column;color:#fff}
 .tc span{font:600 19px/1.12 Outfit,sans-serif;overflow-wrap:anywhere}
 .tc small{margin-top:auto;font-size:12px;letter-spacing:.02em;opacity:.85}
@@ -258,7 +259,8 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 
 function cover(b){
   if(b.cov)return `<img src="${b.s}.jpg" alt="Cover of ${esc(b.t)}" loading="lazy">`;
-  return `<div class="tc" style="background:${COL[b.c]}"><i></i><span>${esc(b.t)}</span><small>AVICENNA LIBRARY</small></div>`;
+  // Cover comes from Leanpub; the coloured title card stays underneath if it cannot load.
+  return `<div class="tc" style="background:${COL[b.c]}"><i></i><span>${esc(b.t)}</span><small>AVICENNA LIBRARY</small></div><img class="lpc" src="https://d2sofvawe08yqg.cloudfront.net/${b.s}/s_hero2x" alt="Cover of ${esc(b.t)}" loading="lazy" onerror="this.remove()">`;
 }
 function card(b){
   const lp='https://leanpub.com/'+b.s;
