@@ -74,7 +74,7 @@ footer a{color:#e8f1fa}
 <div class="card"><div class="k">Every title · PDF &amp; EPUB</div><h3>Leanpub</h3><p>The complete catalogue, plus our interactive courses. Pay what you want above the minimum price and get free updates to every new edition.</p><a class="btn" href="https://leanpub.com/u/kompri">Shop on Leanpub</a></div>
 <div class="card o"><div class="k">Instant PDF download</div><h3>Gumroad</h3><p>Selected titles as instant PDF downloads, with secure card and PayPal checkout. Code LAUNCH30 takes 30% off until 7 January 2027.</p><a class="btn" href="https://kompri.gumroad.com">Shop on Gumroad</a></div>
 <div class="card"><div class="k">Android, iPhone &amp; web</div><h3>Google Play Books</h3><p>Read in the Play Books app on your phone or tablet, with prices shown in your local currency.</p><a class="btn" href="https://play.google.com/store/books/author?id=Kompri">Shop on Google Play</a></div>
-<div class="card o"><div class="k">Apple, Kobo, Barnes &amp; Noble and more</div><h3>Other ebook stores</h3><p>Selected titles are distributed by Draft2Digital to major ebook stores worldwide. Use the links in the table below to see every store that sells each book.</p>
+<div class="card o"><div class="k">Apple, Kobo, Barnes &amp; Noble and more</div><h3>Other ebook stores</h3><p>Selected titles are distributed by Draft2Digital to major ebook stores worldwide. These titles are on their way to the stores now; a link appears in the table below as soon as each book goes live.</p>
 <div class="tags"><span>Apple Books</span><span>Kobo</span><span>Barnes &amp; Noble</span><span>Smashwords</span><span>Tolino</span><span>Vivlio</span><span>Gardners</span><span>Bookshop.org</span><span>Fable</span></div>
 <a class="btn" href="#stores-by-title">Find a title</a></div>
 </div>
@@ -129,7 +129,8 @@ const T=[
  ['Quantum Literacy for Non-Physicists','yPo8LV','quantumliteracyfornonphysicists','']
 ];
 const e=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-document.getElementById('tb').innerHTML=T.map(([t,u,l,p])=>`<tr><td>${e(t)}</td><td><a href="https://books2read.com/u/${u}">All stores</a></td><td><a href="https://leanpub.com/${l}">Leanpub</a></td><td>${p?`<a href="https://www.lulu.com/shop/kompri/${p}.html">Paperback</a>`:'—'}</td></tr>`).join('');
+const LIVE=new Set([]); /* add UBL codes here once the first store is live */
+document.getElementById('tb').innerHTML=T.map(([t,u,l,p])=>`<tr><td>${e(t)}</td><td>${LIVE.has(u)?`<a href="https://books2read.com/u/${u}">All stores</a>`:'Coming soon'}</td><td><a href="https://leanpub.com/${l}">Leanpub</a></td><td>${p?`<a href="https://www.lulu.com/shop/kompri/${p}.html">Paperback</a>`:'—'}</td></tr>`).join('');
 </script>
 </body>
 </html>
