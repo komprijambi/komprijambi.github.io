@@ -123,7 +123,10 @@ footer a{color:#e8f1fa}
 const T=[
  ['Before the Crisis Comes: Strategies for Surviving Hard Times','gK9Q60','beforethecrisiscomes','before-the-crisis-comes/paperback/product-nvyy4mn'],
  ['Humans in Command: Human-Centered AI for Better Lives and Resilient Cities','kZ8Mkn','humansincommand','humans-in-command/paperback/product-2my79r8'],
- ['Working After the Machine: A Philosophy of Human Work in the Age of AI','WKjDLq','workingafterthemachine','working-after-the-machine/paperback/product-dy2qkyg']
+ ['Working After the Machine: A Philosophy of Human Work in the Age of AI','WKjDLq','workingafterthemachine','working-after-the-machine/paperback/product-dy2qkyg'],
+ ['Hardening the Bank: A Technical Guide to Preventing, Detecting and Recovering from Financial Cyber Breaches','pG079z','hardeningthebank',''],
+ ['Earn Your First $100K with AI Agents: A No-Code Roadmap from Your First Client to Six Figures','XgByl6','earnyourfirst100kwithaiagents',''],
+ ['Quantum Literacy for Non-Physicists','yPo8LV','quantumliteracyfornonphysicists','']
 ];
 const e=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.getElementById('tb').innerHTML=T.map(([t,u,l,p])=>`<tr><td>${e(t)}</td><td><a href="https://books2read.com/u/${u}">All stores</a></td><td><a href="https://leanpub.com/${l}">Leanpub</a></td><td>${p?`<a href="https://www.lulu.com/shop/kompri/${p}.html">Paperback</a>`:'—'}</td></tr>`).join('');
