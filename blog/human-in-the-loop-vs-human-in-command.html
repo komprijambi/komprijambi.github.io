@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T5Z4X6S6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Human in the Loop Is Not Enough: How Much Control Should AI Get? | Avicenna Library</title>
+<meta name="description" content="Four levels of human control over AI, a two-question matrix for deciding how much oversight each decision needs, and the override, appeal and stop mechanisms that make control real.">
+<link rel="canonical" href="https://avicennalibrary.com/blog/human-in-the-loop-vs-human-in-command.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Human in the Loop Is Not Enough: How Much Control Should AI Get?">
+<meta property="og:description" content="A simple two-question test for deciding how much human control each AI-supported decision needs.">
+<meta property="og:url" content="https://avicennalibrary.com/blog/human-in-the-loop-vs-human-in-command.html">
+<meta property="og:image" content="https://avicennalibrary.com/humansincommand.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Human in the Loop Is Not Enough: How Much Control Should AI Get?", "datePublished": "2026-12-28", "author": {"@type": "Person", "name": "Kompri"}, "publisher": {"@type": "Organization", "name": "Avicenna Library", "url": "https://avicennalibrary.com/"}, "image": "https://avicennalibrary.com/humansincommand.jpg"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:#4fb3e8;--ink:light-dark(#10223a,#e8f1fa);--bg:light-dark(#ffffff,#0b1726);--soft:light-dark(#eef7fd,#12233a);--line:light-dark(#d5e6f2,#23384f);--mut:light-dark(#4a5d73,#a9bccf);--or:#ff7a1a;--orx:light-dark(#c2560a,#ff9a4d);--code:light-dark(#f4f8fb,#0f1e30)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.15;margin:0}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:20px;height:60px;max-width:1240px;margin:0 auto;padding:0 20px}
+.logo{font:700 21px Outfit,sans-serif;text-decoration:none;margin-right:auto}
+.logo b{color:var(--sky)}
+nav a.l{text-decoration:none;font-weight:500;font-size:15px;color:var(--mut)}
+nav a.l:hover{color:var(--ink)}
+article{max-width:740px;margin:0 auto;padding:48px 20px 24px}
+.kick{font-size:14px;font-weight:600;color:var(--orx);text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:clamp(34px,5vw,48px);font-weight:700;margin:10px 0 14px}
+.meta{color:var(--mut);font-size:15px;margin-bottom:28px}
+.lede{font-size:20px;line-height:1.6}
+article h2{font-size:28px;margin:44px 0 12px}
+article p,article li{margin:0 0 16px}
+article ol,article ul{padding-left:24px;margin:0 0 16px}
+code{font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);border-radius:5px;padding:1px 5px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto;margin:0 0 18px}
+pre code{background:none;padding:0;font-size:14px}
+.out{border-left:4px solid var(--sky)}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:24px 0}
+.note b{font-family:Outfit,sans-serif;font-size:18px;display:block;margin-bottom:4px}
+.book{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center;background:#10223a;color:#e8f1fa;border-radius:20px;padding:24px;margin:40px 0 8px}
+.book img{width:150px;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.book h3{font-size:24px;margin-bottom:8px}
+.book p{color:#c9d8e8;margin:0 0 14px;font-size:16px}
+.cta{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--sky);color:#10223a}
+footer{background:#0b1726;color:#a9bccf;font-size:14px;padding:22px 0;margin-top:48px}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;max-width:1240px;margin:0 auto;padding:0 20px}
+footer a{color:#e8f1fa}
+@media(max-width:560px){.book{grid-template-columns:1fr}.book img{width:120px}nav a.l.h{display:none}}
+table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-family:Outfit,sans-serif;background:var(--soft)}
+.cta.o{background:#fff;color:#10223a;margin-left:8px}
+.book .row{display:flex;flex-wrap:wrap;gap:10px}
+.book .row .cta.o{margin-left:0}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="logo" href="/"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" style="vertical-align:-6px;margin-right:7px"><path d="M16 2l3.2 9.6L29 12l-7.8 6 2.8 9.6L16 22l-8 5.6 2.8-9.6L3 12l9.8-.4z" fill="#4fb3e8"/><circle cx="16" cy="15" r="3" fill="#ff7a1a"/></svg>Avicenna <b>Library</b></a><a class="l" href="/#books">Books</a><a class="l" href="/blog/">Blog</a><a class="l h" href="/publish.html">Publish with us</a></div></nav>
+
+<article>
+<div class="kick">AI governance · Cities</div>
+<h1>Human in the Loop Is Not Enough: How Much Control Should AI Get?</h1>
+<div class="meta">Kompri · Avicenna Library · 28 December 2026 · 8 min read</div>
+
+<p class="lede">"Keep a human in the loop" is the most common promise made about public-sector AI. It sounds reassuring, but it is not enough on its own. The hard part is deciding <em>how much</em> control a person needs over each decision, and making sure that control is real. This article gives a two-question test that any city team can use.</p>
+
+<h2>Four levels of human control</h2>
+<p>Researchers and regulators describe human control over AI with a handful of terms. Seen side by side, they form a spectrum:</p>
+<ul>
+<li><strong>Human in command:</strong> people decide whether and how AI is used, set its goals and limits, watch its overall effects, and can stop or change it. This is the broadest form of control, and it applies to every system.</li>
+<li><strong>Human in the loop:</strong> the system recommends and a person decides each case, as when a doctor reviews an AI-flagged scan.</li>
+<li><strong>Human on the loop:</strong> the system acts on its own while a person monitors and can step in, as with adaptive traffic signals watched from a control centre.</li>
+<li><strong>Human out of the loop:</strong> the system acts without timely human intervention. That is acceptable for low-risk automation such as spam filtering, and rarely acceptable when rights or safety are at stake.</li>
+</ul>
+<p>The point of "in command" is that a person can be in the loop on every case and still not really be in control. That happens when no one decided whether the system should exist, what it may do, or when it must be switched off.</p>
+
+<h2>Two questions decide how much control a decision needs</h2>
+<p>A city makes millions of decisions, and they do not all deserve the same oversight. Planning waste-collection routes is not the same as deciding whether a family receives housing support. Ask two questions about each decision:</p>
+<ol>
+<li>How much does it affect people's rights, safety or wellbeing?</li>
+<li>How easily can a wrong decision be noticed and reversed?</li>
+</ol>
+<p>Put the answers together and you get a simple matrix:</p>
+<table>
+<thead><tr><th></th><th>Easy to reverse</th><th>Hard to reverse</th></tr></thead>
+<tbody>
+<tr><th>Low impact on people</th><td>AI may act, with periodic audits (route planning, sorting documents)</td><td>AI may act, with a human on the loop who can intervene (some infrastructure settings)</td></tr>
+<tr><th>High impact on people</th><td>AI recommends, a person decides each case (prioritising inspections, triage suggestions)</td><td>People decide and AI only informs, with strong rights to an explanation and appeal (denying benefits, removing children from families, arrests, evacuation orders)</td></tr>
+</tbody>
+</table>
+<p>Some factors push a decision one level up: it concerns vulnerable people, it has legal effects, the situation is new to the system, or the system is known to be less accurate for certain groups.</p>
+
+<div class="note"><b>The rule in one sentence</b>The more a decision affects a person's life, and the harder it is to undo, the more firmly it must stay in human hands.</div>
+
+<h2>Why a human in the loop can still be a rubber stamp</h2>
+<p><strong>Automation bias</strong> is the tendency to accept a machine's suggestion and overlook evidence against it. It has been documented in aviation, medicine, the military and public administration. It grows stronger when staff are under time pressure, when the system is presented as highly accurate, when disagreeing means extra work or blame, and when targets reward speed and agreement.</p>
+<p>A reviewer who approves hundreds of cases a day because the score says so is technically in the loop. In practice, nobody is deciding anything.</p>
+<p>Design choices make review meaningful:</p>
+<ul>
+<li><strong>Present output as advice.</strong> "Factors to check" invites thought; "fraud risk: high" invites agreement.</li>
+<li><strong>Show reasons and uncertainty,</strong> not just a score.</li>
+<li><strong>Ask for the human view first</strong> where practical, so the score does not anchor the judgement.</li>
+<li><strong>Make disagreement easy:</strong> one click to override, a short reason, and no penalty.</li>
+<li><strong>Give enough time,</strong> and measure the quality of decisions, not only their speed.</li>
+<li><strong>Train with real errors</strong> so that reviewers know what the system gets wrong.</li>
+</ul>
+<p>A common myth says that a system that is right 95% of the time should simply be followed. But the 5% of errors are not spread evenly. They often fall on particular groups of people and on the most complex cases, which are exactly the ones that human reviewers exist to catch.</p>
+
+<h2>Override, appeal and stop</h2>
+<p>Control becomes real through three mechanisms that work at three levels:</p>
+<ul>
+<li><strong>Override, for one case:</strong> staff can change an AI-supported outcome. Record the reasons and study the pattern. Frequent overrides suggest the system is flawed; almost none may mean the review is a formality.</li>
+<li><strong>Appeal, for the citizen:</strong> anyone affected can ask a person with real authority to reconsider. A good appeal is explained at the time of the decision, is free and simple (including offline), is handled by someone not bound by the system's output, and protects people while it is pending, for example by continuing benefits during the appeal.</li>
+<li><strong>Stop, for the whole system:</strong> someone must have the authority and the technical means to suspend it quickly. Agree the stop criteria in advance: a spike in complaints, evidence of discrimination, a security incident or performance below a set threshold.</li>
+</ul>
+
+<div class="note"><b>Try a stop drill</b>Before launching any high-impact AI system, hold a short meeting in which the system owner explains exactly how it would be suspended, who would decide, how affected people would be told and which manual process would take over. If the answers are unclear, the system is not ready.</div>
+
+<h2>A checklist for your next AI project</h2>
+<ol>
+<li>Place each decision the system touches in the matrix above.</li>
+<li>For high-impact decisions, write down who decides, how they can disagree and how long they have.</li>
+<li>Give affected people a notice, a plain-language explanation, a way to correct wrong data, a named contact and a clear route to appeal.</li>
+<li>Agree the stop criteria and run the stop drill.</li>
+<li>Track override rates, appeal outcomes and time spent per review, and check that the real workflow still matches the approved one.</li>
+</ol>
+<p>Cities can use AI ambitiously and still keep accountable people in charge. The test is simple: for every decision that matters, you should be able to say who decided, on what basis, and how it can be undone.</p>
+
+<div class="book">
+<img src="/humansincommand.jpg" alt="Cover of Humans in Command">
+<div><h3>Humans in Command: Human-Centered AI for Better Lives and Resilient Cities</h3>
+<p>A practical guide in 20 chapters to using AI in cities while accountable people stay in charge: seven principles, human checkpoints, governance tools and real cases from mobility and health to disasters and public safety.</p>
+<div class="row"><a class="cta" href="https://leanpub.com/humansincommand">Get it on Leanpub</a><a class="cta o" href="https://books2read.com/u/kZ8Mkn">Apple, Kobo &amp; more</a></div></div>
+</div>
+<p style="margin-top:14px;font-size:15px;color:var(--mut)">Also available as a paperback and in other stores. See <a href="/where-to-buy.html">where to buy</a>.</p>
+</article>
+
+<footer><div class="w"><span>© 2026 Avicenna Library</span><a href="/">Books</a><a href="/blog/">Blog</a><a href="/publish.html">Publish with us</a><a href="https://leanpub.com/u/kompri">Leanpub</a></div></footer>
+</body>
+</html>
