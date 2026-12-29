@@ -192,6 +192,11 @@ const B=[
 ['earnyourfirst100kwithaiagents','Earn Your First $100K with AI Agents',17,'ai',1,'earn-your-first-100k-with-ai-agents'],
 ['workingafterthemachine','Working After the Machine',15,'ai',1],
 ['humansincommand','Humans in Command',15,'ai',1,'humans-in-command'],
+['theamanahrule','The Amanah Rule: Treat Everything You Hold as a Trust',15,'edu',1,'theamanahrule'],
+['thesecondresponse','The Second Response: Why the Reaction After Your First Reaction Decides Your Life',15,'edu',1,'thesecondresponse'],
+['smallphysicsbiglife','Small Physics, Big Life: Simple Laws of Nature That Fix Your Habits',15,'edu',1,'smallphysicsbiglife'],
+['leadlikeasteward','Lead Like a Steward: The One Question That Makes Every Leader Better',15,'biz',1,'leadlikeasteward'],
+['ledbyvalues','Led by Values: Leadership Lessons from Visionaries Across Faith and Science',15,'biz',1,'ledbyvalues'],
 ['beforethecrisiscomes','Before the Crisis Comes: Strategies for Surviving Hard Times',15,'edu',1,'beforethecrisiscomes'],
 ['dataforsmarterai','Data for Smarter AI',19.96,'ai',0,0,1],
 ['dataanalyticsahands-onguide','Data Analytics: A Hands-On Guide',15,'ai',0,0,'dataanalyticsahands-onguide','da'],
@@ -258,7 +263,7 @@ const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const money=p=>'$'+(Number.isInteger(p)?p:p.toFixed(2));
 $('nB').textContent=B.length;
 
-$('shelf').innerHTML=['beforethecrisiscomes','earnyourfirst100kwithaiagents','cryptographywithpython','neuraloperators','hardeningthebank','aiagentsforstatisticians','whenmachinesprove','workingafterthemachine'].map(s=>`<img src="${s}.jpg" alt="">`).join('');
+$('shelf').innerHTML=['theamanahrule','thesecondresponse','smallphysicsbiglife','leadlikeasteward','ledbyvalues','beforethecrisiscomes','earnyourfirst100kwithaiagents','cryptographywithpython'].map(s=>`<img src="${s}.jpg" alt="">`).join('');
 
 let cat='all';
 const cats=[['all','All']].concat(Object.entries(C));
