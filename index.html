@@ -279,7 +279,8 @@ function card(b){
   const lp='https://leanpub.com/'+b.s,pg=PG[b.s]?`/books/${PG[b.s]}.html`:'';
   const course=b.co?`<span class="tag c">Course available</span>`:'';
   const btn=[`<a class="p" href="${lp}">Buy on Leanpub</a>`];
-  if(b.g)btn.push(`<a href="https://kompri.gumroad.com/l/${b.g}/LAUNCH30">Gumroad</a>`);
+  const NOCODE=['theamanahrule','thesecondresponse','smallphysicsbiglife','leadlikeasteward','ledbyvalues','beforethecrisiscomes'];
+  if(b.g)btn.push(`<a href="https://kompri.gumroad.com/l/${b.g}${NOCODE.includes(b.g)?'':'/LAUNCH30'}">Gumroad</a>`);
   const lu=b.lu?LULU[b.lu]:(LP[b.s]?'https://www.lulu.com/shop/kompri/'+LP[b.s]+'.html':'');if(lu)btn.push(`<a href="${lu}">Paperback</a>`);
   if(B2R[b.s])btn.push(`<a href="https://books2read.com/u/${B2R[b.s]}" title="Apple Books, Kobo, Barnes &amp; Noble and other stores">Apple · Kobo · more</a>`);
   if(typeof b.co==='string')btn.push(`<a href="https://leanpub.com/c/leanpub/${b.co}/c/COURSE50">Course −50%</a>`);
