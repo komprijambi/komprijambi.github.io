@@ -57,6 +57,7 @@ td a{font-weight:600}
 footer{background:#0b1726;color:#a9bccf;font-size:14px;padding:22px 0}
 footer .w{display:flex;flex-wrap:wrap;gap:8px 24px}
 footer a{color:#e8f1fa}
+.sts{display:flex;flex-wrap:wrap;gap:6px}.st{display:inline-block;padding:4px 10px;border:1px solid #d5dbe6;border-radius:999px;font-size:13px;text-decoration:none;white-space:nowrap}.st:hover{border-color:#4fb3e8}.isbn{font-size:12px;color:#7a8599;margin-top:3px}
 </style>
 </head>
 <body>
@@ -74,8 +75,8 @@ footer a{color:#e8f1fa}
 <div class="card"><div class="k">Every title · PDF &amp; EPUB</div><h3>Leanpub</h3><p>The complete catalogue, plus our interactive courses. Pay what you want above the minimum price and get free updates to every new edition.</p><a class="btn" href="https://leanpub.com/u/kompri">Shop on Leanpub</a></div>
 <div class="card o"><div class="k">Instant PDF download</div><h3>Gumroad</h3><p>Selected titles as instant PDF downloads, with secure card and PayPal checkout. Code LAUNCH30 takes 30% off until 7 January 2027.</p><a class="btn" href="https://kompri.gumroad.com">Shop on Gumroad</a></div>
 <div class="card"><div class="k">Android, iPhone &amp; web</div><h3>Google Play Books</h3><p>Read in the Play Books app on your phone or tablet, with prices shown in your local currency.</p><a class="btn" href="https://play.google.com/store/books/author?id=Kompri">Shop on Google Play</a></div>
-<div class="card o"><div class="k">Apple, Kobo, Barnes &amp; Noble and more</div><h3>Other ebook stores</h3><p>Selected titles are distributed by Draft2Digital to major ebook stores worldwide. These titles are on their way to the stores now; a link appears in the table below as soon as each book goes live.</p>
-<div class="tags"><span>Apple Books</span><span>Kobo</span><span>Barnes &amp; Noble</span><span>Smashwords</span><span>Tolino</span><span>Vivlio</span><span>Gardners</span><span>Bookshop.org</span><span>Fable</span></div>
+<div class="card o"><div class="k">Apple, Kobo, Barnes &amp; Noble and more</div><h3>Other ebook stores</h3><p>Nine titles are now live in Apple Books, Barnes &amp; Noble, Kobo, Tolino, Smashwords, Bookshop.org and Vivlio. The table below links each title directly to every store.</p>
+<div class="tags"><span>Apple Books</span><span>Barnes &amp; Noble</span><span>Kobo</span><span>Tolino</span><span>Smashwords</span><span>Bookshop.org</span><span>Vivlio</span><span>Everand</span></div>
 <a class="btn" href="#stores-by-title">Find a title</a></div>
 </div>
 </div></section>
@@ -93,15 +94,15 @@ footer a{color:#e8f1fa}
 <p class="lead">Selected titles can also be read through reading subscriptions, or borrowed free from a public library that offers digital lending.</p>
 <div class="grid">
 <div class="card"><div class="k">Reading subscriptions</div><h3>Everand and Kobo Plus</h3><p>If you already subscribe to Everand or Kobo Plus, look for our titles in the app.</p></div>
-<div class="card o"><div class="k">Digital libraries</div><h3>Borrow from your library</h3><p>Our titles are offered to libraries through OverDrive (Libby), cloudLibrary, hoopla, BorrowBox and Vivlio. If your library does not have a title yet, ask your librarian to order it.</p></div>
+<div class="card o"><div class="k">Digital libraries</div><h3>Borrow from your library</h3><p>Our titles are offered to libraries through BorrowBox, Gardners and Vivlio, with OverDrive (Libby), cloudLibrary and hoopla on the way. If your library does not have a title yet, ask your librarian to order it.</p></div>
 </div>
 </div></section>
 
 <section class="soft" id="stores-by-title"><div class="w">
 <h2>Find a title in every store</h2>
-<p class="lead">Each “All stores” link opens a page that lists every store selling that book. New stores appear on it automatically as the book goes live, usually within a few days of release.</p>
+<p class="lead">Click a store to open the book there. More titles and stores are added as they go live.</p>
 <div class="tb"><table>
-<thead><tr><th>Book</th><th>All ebook stores</th><th>Leanpub</th><th>Paperback</th></tr></thead>
+<thead><tr><th>Book</th><th>Ebook stores</th><th>Leanpub</th><th>Paperback</th></tr></thead>
 <tbody id="tb"></tbody>
 </table></div>
 </div></section>
@@ -119,18 +120,31 @@ footer a{color:#e8f1fa}
 <footer><div class="w"><span>© 2026 Avicenna Library</span><a href="/">All books</a><a href="https://leanpub.com/u/kompri">Leanpub</a><a href="https://kompri.gumroad.com">Gumroad</a><a href="https://play.google.com/store/books/author?id=Kompri">Google Play Books</a><a href="https://www.lulu.com/search?contributor=Kompri">Lulu</a><a href="/blog/">Blog</a><a href="/publish.html">Publish with us</a></div></footer>
 
 <script>
-// Titles distributed through Draft2Digital. Add a row here when a new title goes live.
+// Ebook stores where each title is live (from Draft2Digital, updated 1 January 2027).
+// [title, leanpub slug, lulu path, ISBN, Apple id, B&N ean, Smashwords id, Everand id]
 const T=[
- ['Before the Crisis Comes: Strategies for Surviving Hard Times','gK9Q60','beforethecrisiscomes','before-the-crisis-comes/paperback/product-nvyy4mn'],
- ['Humans in Command: Human-Centered AI for Better Lives and Resilient Cities','kZ8Mkn','humansincommand','humans-in-command/paperback/product-2my79r8'],
- ['Working After the Machine: A Philosophy of Human Work in the Age of AI','WKjDLq','workingafterthemachine','working-after-the-machine/paperback/product-dy2qkyg'],
- ['Hardening the Bank: A Technical Guide to Preventing, Detecting and Recovering from Financial Cyber Breaches','pG079z','hardeningthebank',''],
- ['Earn Your First $100K with AI Agents: A No-Code Roadmap from Your First Client to Six Figures','XgByl6','earnyourfirst100kwithaiagents',''],
- ['Quantum Literacy for Non-Physicists','yPo8LV','quantumliteracyfornonphysicists','']
+ ["The Amanah Rule: Treat Everything You Hold as a Trust", "theamanahrule", "the-amanah-rule/paperback/product-rm7yk9j", "9798239806234", "6854740457", "2940167841642", "2193456", null],
+ ["Small Physics, Big Life: Simple Laws of Nature That Fix Your Habits", "smallphysicsbiglife", "small-physics-big-life/paperback/product-45zp428", "9798239220788", "6854740515", "2940198147218", "2193452", null],
+ ["Lead Like a Steward: The One Question That Makes Every Leader Better", "leadlikeasteward", "lead-like-a-steward/paperback/product-yv42qvy", "9798239182369", "6854740284", "2940197999764", "2193414", null],
+ ["Led by Values: Leadership Lessons from Visionaries Across Faith and Science", "ledbyvalues", "led-by-values/paperback/product-dy257n8", "9798239258590", "6854741082", "2940198156449", "2193392", null],
+ ["Before the Crisis Comes: Strategies for Surviving Hard Times", "beforethecrisiscomes", "before-the-crisis-comes/paperback/product-nvyy4mn", "9798239057766", "6854739284", "2940197202628", "2193431", null],
+ ["Humans in Command: Human-Centered AI for Better Lives and Resilient Cities", "humansincommand", "humans-in-command/paperback/product-2my79r8", "9798239064818", "6854739844", "2940197877192", "2193380", "1112327125"],
+ ["Working After the Machine: A Philosophy of Human Work in the Age of AI", "workingafterthemachine", "working-after-the-machine/paperback/product-dy2qkyg", "9798239764121", "6854756213", "2940168040341", "2193497", "1112334691"],
+ ["Hardening the Bank: A Technical Guide to Preventing, Detecting and Recovering from Financial Cyber Breaches", "hardeningthebank", "hardening-the-bank/paperback/product-w4n6m2m", "9798239632987", "6854740065", "2940196162008", "2193460", null],
+ ["Quantum Literacy for Non-Physicists", "quantumliteracyfornonphysicists", "quantum-literacy-for-non-physicists/paperback/product-rm7qyr2", "9798239143179", "6854740215", "2940197775610", "2193387", "1112327208"]
 ];
 const e=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const LIVE=new Set([]); /* add UBL codes here once the first store is live */
-document.getElementById('tb').innerHTML=T.map(([t,u,l,p])=>`<tr><td>${e(t)}</td><td>${LIVE.has(u)?`<a href="https://books2read.com/u/${u}">All stores</a>`:'Coming soon'}</td><td><a href="https://leanpub.com/${l}">Leanpub</a></td><td>${p?`<a href="https://www.lulu.com/shop/kompri/${p}.html">Paperback</a>`:'—'}</td></tr>`).join('');
+const A=(h,t)=>`<a class="st" href="${h}" rel="noopener">${t}</a>`;
+document.getElementById('tb').innerHTML=T.map(([t,l,p,i,ap,bn,sw,ev])=>`<tr><td>${e(t)}<div class="isbn">ISBN ${i}</div></td><td class="sts">${[
+ A(`https://books.apple.com/us/book/id${ap}`,'Apple Books'),
+ A(`https://www.barnesandnoble.com/w/x/x?ean=${bn}`,'Barnes &amp; Noble'),
+ A(`https://www.kobo.com/search?query=${i}`,'Kobo'),
+ A(`https://www.thalia.de/shop/home/artikeldetails/EAN${i}`,'Tolino (Thalia)'),
+ A(`https://www.smashwords.com/books/view/${sw}`,'Smashwords'),
+ A(`https://bookshop.org/book/${i}`,'Bookshop.org'),
+ A(`https://shop.vivlio.com/search?search=${i}`,'Vivlio'),
+ ev?A(`https://www.everand.com/book/${ev}`,'Everand'):''
+].join('')}</td><td><a href="https://leanpub.com/${l}">Leanpub</a></td><td>${p?`<a href="https://www.lulu.com/shop/kompri/${p}.html">Paperback</a>`:'—'}</td></tr>`).join('');
 </script>
 </body>
 </html>
